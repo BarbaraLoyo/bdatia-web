@@ -267,7 +267,7 @@ const en: UI = {
   },
   hero: {
     badge: 'Data consulting for small businesses and companies',
-    title: 'Get your data in order and stop losing hours in Excel.',
+    title: 'Get your data in order and stop wasting time in Excel.',
     subtitle:
       'We bring your spreadsheets and systems together, automate your reports and build dashboards so you can make decisions with reliable numbers, every day.',
     bullets: [
@@ -485,7 +485,7 @@ const en: UI = {
   },
   whatsappAria: 'Message us on WhatsApp',
   og: {
-    headline: 'Get your data in order and stop losing hours in Excel.',
+    headline: 'Get your data in order and stop wasting time in Excel.',
     sub: 'Dashboards · Report automation · Data cleaning',
     alt: 'BDatia — Data consulting, dashboards and Excel automation',
   },
