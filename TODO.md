@@ -1,10 +1,11 @@
-# Fix Runtime Error: Event handlers cannot be passed to Client Component props
+# Pendientes
 
-## Steps to Complete
-- [x] Add "use client"; to components/ui/Button.tsx
-- [x] Add "use client"; to components/sections/About.tsx
-- [x] Add "use client"; to components/layout/Footer.tsx
-- [x] Add "use client"; to components/sections/Hero.tsx
-- [x] Restart dev server
-- [x] If error persists, run npm run build and report the exact file that breaks
-  - Build error: EINVAL: invalid argument, readlink 'C:\Users\User\OneDrive\Documentos\bdatia-web\.next\server\middleware-manifest.json' (unrelated to runtime error, likely OneDrive/Windows issue)
+- [x] WhatsApp cargado. Pendiente: completar `bookingUrl` en `lib/site.ts` (aparecen los botones automáticamente)
+- [x] Foto de perfil (public/images/barbara-loyo.webp)
+- [x] Experiencia, formación y publicaciones de LinkedIn (`lib/linkedin.ts`)
+- [ ] Subir los PDFs de los módulos 7 a 14 a `public/cursos/` y sumarlos en `components/sections/Courses.tsx`
+- [x] Zona de trabajo: CABA
+- [ ] Cargar variables `ZOHO_CAMPAIGNS_*` en Vercel para sumar contactos a las listas
+- [ ] Publicar precios "desde" en los paquetes (`price` en `app/pymes/page.tsx`)
+- [ ] Después de publicar: enviar `https://www.bdatia.com.ar/sitemap.xml` en Google Search Console
+- [ ] Borrar la carpeta `_to_delete/` (copia vieja de Courses) y `components/layout/LanguageSwitcher.tsx` si ya no se usa

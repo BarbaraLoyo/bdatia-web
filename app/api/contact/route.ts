@@ -1,104 +1,56 @@
-import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { NextResponse } from 'next/server'
+import { addToCampaignsList, clean, isValidEmail, sendNotification } from '@/lib/zoho'
 
-export const runtime = "nodejs"; // ✅ necesario para nodemailer en Vercel
+export const runtime = 'nodejs' // necesario para nodemailer en Vercel
 
 export async function POST(req: Request) {
   try {
-    // ✅ log básico de entrada
-    console.log("[/api/contact] POST called");
+    const body = await req.json().catch(() => ({}))
 
-    const { name, company, email, message } = await req.json();
+    // Campo trampa anti-spam: los humanos no lo ven, los bots lo completan.
+    if (clean(body.website)) return NextResponse.json({ ok: true })
 
-    if (!name || !email || !message) {
-      console.warn("[/api/contact] Missing fields", { hasName: !!name, hasEmail: !!email, hasMessage: !!message });
-      return NextResponse.json(
-        { ok: false, error: "Datos incompletos" },
-        { status: 400 }
-      );
+    const name = clean(body.name, 120)
+    const company = clean(body.company, 160)
+    const email = clean(body.email, 200)
+    const phone = clean(body.phone, 40)
+    const size = clean(body.size, 60)
+    const message = clean(body.message, 5000)
+
+    if (!name || !isValidEmail(email) || message.length < 10) {
+      return NextResponse.json({ ok: false, error: 'Revisá nombre, email y mensaje.' }, { status: 400 })
     }
 
-    // ✅ validar env vars (sin cambiar tu estructura)
-    const host = process.env.ZOHO_SMTP_HOST;
-    const port = Number(process.env.ZOHO_SMTP_PORT || "465");
-    const user = process.env.ZOHO_SMTP_USER;
-    const pass = process.env.ZOHO_SMTP_PASS;
-    const from = process.env.CONTACT_FROM;
-    const toRaw = process.env.CONTACT_TO;
+    await sendNotification(
+      `Nueva consulta web — ${name}${company ? ` (${company})` : ''}`,
+      [
+        `Nombre: ${name}`,
+        `Empresa: ${company || '-'}`,
+        `Tamaño: ${size || '-'}`,
+        `Email: ${email}`,
+        `WhatsApp / teléfono: ${phone || '-'}`,
+        `Acepta newsletter: ${body.newsletter === true ? 'Sí' : 'No'}`,
+        '',
+        'Mensaje:',
+        message,
+      ].join('\n'),
+      email
+    )
 
-    if (!host || !user || !pass || !from || !toRaw) {
-      console.error("[/api/contact] Missing ENV", {
-        ZOHO_SMTP_HOST: !!host,
-        ZOHO_SMTP_PORT: !!process.env.ZOHO_SMTP_PORT,
-        ZOHO_SMTP_USER: !!user,
-        ZOHO_SMTP_PASS: !!pass,
-        CONTACT_FROM: !!from,
-        CONTACT_TO: !!toRaw,
-      });
-      return NextResponse.json(
-        { ok: false, error: "Faltan variables de entorno en Vercel (SMTP/CONTACT)" },
-        { status: 500 }
-      );
-    }
+    // Solo se suma al newsletter si la persona marcó la casilla (consentimiento, Ley 25.326).
+    if (body.newsletter === true) await addToCampaignsList(process.env.ZOHO_CAMPAIGNS_LIST_CONTACT, {
+      email,
+      firstName: name,
+      company,
+      phone,
+    })
 
-    // ✅ soporta varios destinatarios separados por coma
-    const to = toRaw
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
-
-    console.log("[/api/contact] SMTP config", {
-      host,
-      port,
-      user,
-      toCount: to.length,
-      from,
-      secure: port === 465,
-    });
-
-    const transporter = nodemailer.createTransport({
-      host,
-      port,
-      secure: port === 465, // ✅ 465 SSL; si usás 587, secure debe ser false
-      auth: { user, pass },
-    });
-
-    // ✅ verifica conexión/autenticación (te da error exacto en logs)
-    await transporter.verify();
-    console.log("[/api/contact] SMTP verify OK");
-
-    await transporter.sendMail({
-      from,
-      to, // ✅ ahora es array si hay varios
-      replyTo: email,
-      subject: `Nueva consulta web — ${name}${company ? ` (${company})` : ""}`,
-      text: `
-Nombre: ${name}
-Empresa: ${company || "-"}
-Email: ${email}
-
-Mensaje:
-${message}
-      `,
-    });
-
-    console.log("[/api/contact] Mail sent OK");
-    return NextResponse.json({ ok: true });
+    return NextResponse.json({ ok: true })
   } catch (error: any) {
-    // ✅ log con detalle real
-    console.error("[/api/contact] Mail error:", {
-      message: error?.message,
-      code: error?.code,
-      response: error?.response,
-      responseCode: error?.responseCode,
-      command: error?.command,
-      stack: error?.stack,
-    });
-
+    console.error('[/api/contact] Error:', error?.message, error?.code, error?.responseCode)
     return NextResponse.json(
-      { ok: false, error: error?.message || "Error enviando email" },
+      { ok: false, error: 'No pudimos enviar el mensaje. Escribinos a info@bdatia.com.ar.' },
       { status: 500 }
-    );
+    )
   }
 }
-

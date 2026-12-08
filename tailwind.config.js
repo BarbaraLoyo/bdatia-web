@@ -14,6 +14,8 @@ module.exports = {
         'text-light': '#F9FAFB',
         'muted': '#9CA3AF',
         'brand': '#7A1F2B',
+        'brand-dark': '#5E1721',
+        'ink-soft': '#475569',
         'accent': '#C9A24D',
       },
       fontFamily: {

@@ -1,25 +1,29 @@
-import { cn } from '@/lib/utils'
 import { forwardRef } from 'react'
+import { fieldClasses } from './Input'
 
 interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   error?: string
+  label?: string
 }
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
-  ({ className, error, ...props }, ref) => {
+  ({ className = '', error, label, id, ...props }, ref) => {
+    const fieldId = id || props.name
     return (
-      <div className="space-y-1">
+      <div className="w-full">
+        {label ? (
+          <label htmlFor={fieldId} className="mb-1.5 block text-sm font-medium text-slate-700">
+            {label}
+          </label>
+        ) : null}
         <textarea
-          className={cn(
-             "w-full rounded-md border bg-surface px-3 py-2 text-text-dark placeholder-muted resize-none",
-  "border-[#7A1F2B] focus:border-[#7A1F2B] focus:outline-none focus:ring-1 focus:ring-[#7A1F2B]/30",
-  error && "border-red-500 focus:border-red-500 focus:ring-red-500",
-            className
-          )}
+          id={fieldId}
+          className={[fieldClasses, 'py-3 resize-y', error ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20' : '', className].join(' ')}
           ref={ref}
+          aria-invalid={!!error}
           {...props}
         />
-        {error && <p className="text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
       </div>
     )
   }

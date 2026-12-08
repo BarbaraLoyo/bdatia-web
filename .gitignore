@@ -11,3 +11,6 @@ out
 # OS
 .DS_Store
 Thumbs.db
+
+!.env.example
+_to_delete/

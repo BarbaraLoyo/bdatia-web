@@ -6,3 +6,16 @@
   --brand: #7A1F2B;
   --gold: #C9A24D;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Que el header fijo no tape el título al saltar a una sección */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}

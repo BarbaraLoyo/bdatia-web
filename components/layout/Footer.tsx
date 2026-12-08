@@ -1,78 +1,67 @@
-"use client";
-
 import Link from 'next/link'
-import { scrollToSection } from '@/lib/utils'
-
-const footerLinks = [
-  { name: 'Servicios', href: '#servicios' },
-  { name: 'Metodología', href: '#metodologia' },
-  { name: 'Casos', href: '#casos' },
-  { name: 'Quién soy', href: '#quien-soy' },
-  { name: 'Contacto', href: '#contacto' },
-]
+import { Logo } from '@/components/layout/Logo'
+import { services } from '@/lib/services'
+import { site, whatsappUrl } from '@/lib/site'
 
 export function Footer() {
+  const wa = whatsappUrl()
   return (
-    <footer className="bg-night text-text-light border-t border-muted/20">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="flex justify-end md:col-span-3">
-
-            </div>
-          {/* Brand */}
-          <div className="space-y-4">
-            <div className="text-xl font-bold">BDatia</div>
-            <p className="text-muted text-sm max-w-xs">
-              Datos confiables para decisiones estratégicas.
-              Especialistas en analítica de datos y automatización.
+    <footer className="bg-night text-text-light border-t border-white/10">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-4">
+          <div className="space-y-4 md:col-span-1">
+            <Logo />
+            <p className="text-slate-400 text-sm max-w-xs">
+              Ordenamos datos, automatizamos reportes y armamos tableros de control para pymes y empresas.
             </p>
+            <p className="text-slate-400 text-sm">{site.locationLabel}</p>
           </div>
 
-          {/* Links */}
-          <div className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider">Navegación</h3>
-            <ul className="space-y-2">
-              {footerLinks.map((link) => (
-                <li key={link.name}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-muted hover:text-text-light transition-colors duration-200 text-sm"
-                  >
-                    {link.name}
-                  </button>
+          <div className="space-y-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider">Servicios</h2>
+            <ul className="space-y-2 text-sm">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/servicios/${s.slug}`} className="text-slate-400 hover:text-white">
+                    {s.name}
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact */}
-          <div className="space-y-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider">Contacto</h3>
-            <div className="space-y-2 text-sm">
-              <p className="text-muted">
-                Email: <a href="mailto:info@bdatia.com.ar" className="hover:text-accent transition-colors">info@bdatia.com.ar</a>
-              </p>
-              <p className="text-muted">
-                <a
-                  href="https://www.linkedin.com/in/barbara-loyo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-accent transition-colors"
-                >
-                  LinkedIn
-                </a>
-              </p>
-            </div>
+          <div className="space-y-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider">BDatia</h2>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/pymes" className="text-slate-400 hover:text-white">Para pymes</Link></li>
+              <li><Link href="/empresas" className="text-slate-400 hover:text-white">Para empresas</Link></li>
+              <li><Link href="/#casos" className="text-slate-400 hover:text-white">Casos</Link></li>
+              <li><Link href="/#cursos" className="text-slate-400 hover:text-white">Curso gratuito de Excel</Link></li>
+              <li><Link href="/#quien-soy" className="text-slate-400 hover:text-white">Quién soy</Link></li>
+              <li><Link href="/privacidad" className="text-slate-400 hover:text-white">Política de privacidad</Link></li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider">Contacto</h2>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <a href={`mailto:${site.email}`} className="text-slate-400 hover:text-white">{site.email}</a>
+              </li>
+              {wa ? (
+                <li>
+                  <a href={wa} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white">WhatsApp</a>
+                </li>
+              ) : null}
+              <li>
+                <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white">LinkedIn</a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-8 pt-8 border-t border-muted/20">
-          <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
-            <p className="text-muted text-sm">
-              © 2025 BDatia. Todos los derechos reservados.
-            </p>
-          </div>
+        <div className="mt-12 pt-8 border-t border-white/10 text-sm text-slate-500">
+          © {new Date().getFullYear()} BDatia. Todos los derechos reservados.
         </div>
       </div>
     </footer>

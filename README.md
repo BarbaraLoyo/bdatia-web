@@ -69,50 +69,24 @@ bdatia-web/
 
 ## 📝 Cómo editar contenido
 
-### Textos y configuración
-- Edita `lib/site.ts` para cambiar emails, enlaces y configuración general
-- Los textos están centralizados en este archivo para facilitar ediciones
+| Qué querés cambiar | Archivo |
+| --- | --- |
+| WhatsApp, link de agenda, email, zona, foto | `lib/site.ts` |
+| Servicios (portada + páginas `/servicios/...`) | `lib/services.ts` |
+| Bio, experiencia, habilidades y publicaciones de LinkedIn | `lib/linkedin.ts` |
+| Preguntas frecuentes | `lib/faqs.ts` |
+| Módulos del curso gratuito | `components/sections/Courses.tsx` + PDFs en `public/cursos/` |
+| Paquetes de pymes / empresas | `app/pymes/page.tsx`, `app/empresas/page.tsx` |
 
-### Colores y estilos
-- Paleta de colores definida en `tailwind.config.js`
-- Variables CSS disponibles en `app/globals.css`
+Páginas: `/`, `/pymes`, `/empresas`, `/servicios/[slug]`, `/privacidad`.
+SEO: `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx` (imagen al compartir), `app/icon.svg` (favicon) y datos estructurados JSON-LD en `app/layout.tsx`.
 
-### Secciones
-- Cada sección es un componente independiente en `components/sections/`
-- Comentarios detallados en cada archivo explican qué editar
+## 📧 Formularios y Zoho
 
-### Agregar nuevas secciones
-1. Crear componente en `components/sections/`
-2. Importar y agregar al `app/page.tsx`
-3. Actualizar navegación en `components/layout/Header.tsx` y `Footer.tsx`
-
-## 🔧 Personalización
-
-### Cambiar colores
-Edita `tailwind.config.js`:
-```js
-colors: {
-  'night': '#0F172A',    // Fondo oscuro
-  'surface': '#F8F6F2',  // Fondo claro
-  'brand': '#7A1F2B',    // Bordó principal
-  'accent': '#C9A24D',   // Dorado
-}
-```
-
-### Modificar tipografía
-- Actualmente usa Inter de Google Fonts
-- Cambia en `app/layout.tsx`
-
-### SEO y metadata
-- Configurado para `https://www.bdatia.com.ar`
-- Edita metadata en `app/layout.tsx`
-
-## 📧 Formulario de contacto
-
-- Validación en cliente con Zod
-- API Route en `app/api/contact/route.ts`
-- Actualmente guarda en consola (placeholder)
-- Para producción: reemplazar con servicio de email (Resend, SendGrid, etc.)
+- `/api/contact` (formulario de contacto) y `/api/download` (curso gratuito) envían un aviso por Zoho Mail SMTP.
+- Si se cargan las variables `ZOHO_CAMPAIGNS_*`, además suman el contacto a listas de Zoho Campaigns
+  (el formulario de contacto solo si la persona marcó la casilla de newsletter).
+- Variables: ver `.env.example`. Cargarlas también en Vercel → Settings → Environment Variables.
 
 ## 🚀 Despliegue
 
