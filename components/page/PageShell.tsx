@@ -1,12 +1,13 @@
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import type { Locale } from '@/lib/i18n'
 
-export function PageShell({ children }: { children: React.ReactNode }) {
+export function PageShell({ lang, children }: { lang: Locale; children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
-      <Header />
+      <Header lang={lang} />
       <main>{children}</main>
-      <Footer />
+      <Footer lang={lang} />
     </div>
   )
 }

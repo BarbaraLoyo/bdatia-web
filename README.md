@@ -69,17 +69,20 @@ bdatia-web/
 
 ## 📝 Cómo editar contenido
 
+El sitio está en **español** (`/`), **inglés** (`/en`) y **portugués** (`/pt`). Cada texto tiene sus tres versiones en el mismo archivo: si cambiás uno, cambialo en los tres bloques.
+
 | Qué querés cambiar | Archivo |
 | --- | --- |
 | WhatsApp, link de agenda, email, zona, foto | `lib/site.ts` |
+| Textos de la portada, menú, formularios, pie | `lib/content/ui.ts` |
+| Páginas Pymes, Empresas y Privacidad (incluye precios de paquetes) | `lib/content/pages.ts` |
 | Servicios (portada + páginas `/servicios/...`) | `lib/services.ts` |
 | Bio, experiencia, habilidades y publicaciones de LinkedIn | `lib/linkedin.ts` |
 | Preguntas frecuentes | `lib/faqs.ts` |
 | Módulos del curso gratuito | `components/sections/Courses.tsx` + PDFs en `public/cursos/` |
-| Paquetes de pymes / empresas | `app/pymes/page.tsx`, `app/empresas/page.tsx` |
 
-Páginas: `/`, `/pymes`, `/empresas`, `/servicios/[slug]`, `/privacidad`.
-SEO: `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.tsx` (imagen al compartir), `app/icon.svg` (favicon) y datos estructurados JSON-LD en `app/layout.tsx`.
+Idiomas: `lib/i18n.ts` (lista de idiomas y rutas) y `middleware.ts` (español sin prefijo, sugerencia de idioma según el navegador en la primera visita). Las páginas viven en `app/[lang]/`.
+SEO: `app/sitemap.ts` (con hreflang), `app/robots.ts`, `app/[lang]/opengraph-image.tsx`, `app/icon.svg` y datos estructurados JSON-LD en `app/[lang]/layout.tsx`.
 
 ## 📧 Formularios y Zoho
 

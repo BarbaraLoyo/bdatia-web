@@ -1,10 +1,15 @@
 import Image from 'next/image'
 import { ButtonLink } from '@/components/ui/Button'
-import { linkedinPosts, profile } from '@/lib/linkedin'
+import { postsByLocale, profileByLocale } from '@/lib/linkedin'
 import { bookingHref, site } from '@/lib/site'
+import type { Locale } from '@/lib/i18n'
+import { t } from '@/lib/content/ui'
 
-export function About() {
+export function About({ lang }: { lang: Locale }) {
   const { founder } = site
+  const a = t(lang).about
+  const profile = profileByLocale[lang]
+  const linkedinPosts = postsByLocale[lang]
   const initials = founder.name
     .split(' ')
     .slice(0, 2)
@@ -19,7 +24,7 @@ export function About() {
             {founder.photo ? (
               <Image
                 src={founder.photo}
-                alt={`Foto de ${founder.name}`}
+                alt={`${a.photoAlt} ${founder.name}`}
                 width={560}
                 height={560}
                 className="aspect-square w-full rounded-2xl object-cover shadow-md"
@@ -35,12 +40,12 @@ export function About() {
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#0A66C2] hover:underline"
             >
-              <LinkedInIcon /> Ver perfil en LinkedIn
+              <LinkedInIcon /> {a.linkedin}
             </a>
           </div>
 
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-brand">Quién está detrás de BDatia</p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-brand">{a.eyebrow}</p>
             <h2 className="mt-2 text-3xl font-bold text-text-dark sm:text-4xl">{founder.name}</h2>
             <p className="mt-2 text-lg text-ink-soft">{profile.headline}</p>
 
@@ -61,7 +66,7 @@ export function About() {
 
             {profile.experience.length > 0 && (
               <div className="mt-8">
-                <h3 className="font-semibold text-text-dark">Experiencia</h3>
+                <h3 className="font-semibold text-text-dark">{a.experience}</h3>
                 <ul className="mt-3 space-y-2">
                   {profile.experience.map((e) => (
                     <li key={e.role + e.company} className="text-ink-soft">
@@ -75,7 +80,7 @@ export function About() {
 
             {profile.education.length > 0 && (
               <div className="mt-8">
-                <h3 className="font-semibold text-text-dark">Formación</h3>
+                <h3 className="font-semibold text-text-dark">{a.education}</h3>
                 <ul className="mt-3 space-y-2">
                   {profile.education.map((e) => (
                     <li key={e.title} className="text-ink-soft">
@@ -88,7 +93,7 @@ export function About() {
             )}
 
             <div className="mt-8">
-              <h3 className="font-semibold text-text-dark">Herramientas y especialidades</h3>
+              <h3 className="font-semibold text-text-dark">{a.skills}</h3>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {profile.skills.map((s) => (
                   <li key={s} className="rounded-full border border-slate-200 bg-surface px-3 py-1 text-sm text-text-dark">
@@ -99,8 +104,8 @@ export function About() {
             </div>
 
             <div className="mt-10">
-              <ButtonLink href={bookingHref()} variant="primary" size="lg">
-                Pedí tu diagnóstico
+              <ButtonLink href={bookingHref(lang)} variant="primary" size="lg">
+                {a.cta}
               </ButtonLink>
             </div>
           </div>
@@ -110,11 +115,11 @@ export function About() {
           <div className="mt-20">
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <h3 className="text-2xl font-bold text-text-dark">Últimas publicaciones</h3>
-                <p className="mt-1 text-ink-soft">Ideas sobre datos, cultura analítica y automatización que comparto en LinkedIn.</p>
+                <h3 className="text-2xl font-bold text-text-dark">{a.postsTitle}</h3>
+                <p className="mt-1 text-ink-soft">{a.postsSubtitle}{a.postsNote ? ` ${a.postsNote}` : ''}</p>
               </div>
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-brand hover:underline">
-                Seguime en LinkedIn →
+                {a.follow}
               </a>
             </div>
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -132,7 +137,7 @@ export function About() {
                   <h4 className="mt-3 font-semibold text-text-dark">{post.title}</h4>
                   <p className="mt-2 flex-1 text-sm text-ink-soft">{post.excerpt}</p>
                   <span className="mt-4 flex items-center justify-between text-sm">
-                    <span className="font-medium text-[#0A66C2]">Leer en LinkedIn →</span>
+                    <span className="font-medium text-[#0A66C2]">{a.read}</span>
                     {post.stats ? <span className="text-xs text-slate-500">{post.stats}</span> : null}
                   </span>
                 </a>

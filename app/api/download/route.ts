@@ -15,6 +15,7 @@ export async function POST(req: Request) {
     const email = clean(body.email, 200)
     const name = clean(body.name, 120)
     const courseName = clean(body.courseName, 200)
+    const lang = ['es', 'en', 'pt'].includes(body.lang) ? body.lang : 'es'
 
     if (!isValidEmail(email)) {
       return NextResponse.json({ ok: false, error: 'Ingresá un email válido.' }, { status: 400 })
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
     // El aviso por mail no debe impedir la descarga si falla.
     await sendNotification(
       `Nueva descarga del curso — ${email}`,
-      `Email: ${email}\nNombre: ${name || '-'}\nMaterial: ${courseName || 'Curso completo'}`,
+      `Email: ${email}\nNombre: ${name || '-'}\nMaterial: ${courseName || 'Curso completo'}\nIdioma del sitio: ${lang.toUpperCase()}`,
       email
     ).catch((err) => console.error('[/api/download] Mail error:', err?.message))
 

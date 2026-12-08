@@ -1,12 +1,15 @@
 import { ImageResponse } from 'next/og'
+import { isLocale } from '@/lib/i18n'
+import { t } from '@/lib/content/ui'
 
 export const runtime = 'edge'
-export const alt = 'BDatia — Consultora de datos, dashboards y automatización de Excel'
+export const alt = 'BDatia'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-/** Imagen que aparece al compartir el link en WhatsApp, LinkedIn, etc. */
-export default function OgImage() {
+/** Imagen que aparece al compartir el link en WhatsApp, LinkedIn, etc. (en el idioma de la página). */
+export default function OgImage({ params }: { params: { lang: string } }) {
+  const og = t(isLocale(params.lang) ? params.lang : 'es').og
   const bars = [140, 190, 170, 240, 280, 340]
   return new ImageResponse(
     (
@@ -21,10 +24,8 @@ export default function OgImage() {
             <div style={{ color: '#F9FAFB', fontSize: 44, fontWeight: 700 }}>BDatia</div>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-            <div style={{ color: '#F9FAFB', fontSize: 62, fontWeight: 700, lineHeight: 1.1 }}>
-              Ordená tus datos y dejá de perder horas en Excel.
-            </div>
-            <div style={{ color: '#CBD5E1', fontSize: 28 }}>Dashboards · Automatización de reportes · Limpieza de datos</div>
+            <div style={{ color: '#F9FAFB', fontSize: 58, fontWeight: 700, lineHeight: 1.1 }}>{og.headline}</div>
+            <div style={{ color: '#CBD5E1', fontSize: 28 }}>{og.sub}</div>
           </div>
           <div style={{ color: '#C9A24D', fontSize: 26 }}>www.bdatia.com.ar</div>
         </div>

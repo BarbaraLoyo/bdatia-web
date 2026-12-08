@@ -1,19 +1,25 @@
 import type { MetadataRoute } from 'next'
 import { site } from '@/lib/site'
 import { services } from '@/lib/services'
+import { alternates, localePath, locales } from '@/lib/i18n'
 
+/** Sitemap con las tres versiones de idioma de cada página (hreflang). */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
-  return [
-    { url: site.url, lastModified: now, changeFrequency: 'monthly', priority: 1 },
-    { url: `${site.url}/pymes`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${site.url}/empresas`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    ...services.map((s) => ({
-      url: `${site.url}/servicios/${s.slug}`,
-      lastModified: now,
-      changeFrequency: 'monthly' as const,
-      priority: 0.8,
-    })),
-    { url: `${site.url}/privacidad`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
+  const pages: { path: string; priority: number; changeFrequency: 'monthly' | 'yearly' }[] = [
+    { path: '/', priority: 1, changeFrequency: 'monthly' },
+    { path: '/pymes', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/empresas', priority: 0.9, changeFrequency: 'monthly' },
+    ...services.map((s) => ({ path: `/servicios/${s.slug}`, priority: 0.8, changeFrequency: 'monthly' as const })),
+    { path: '/privacidad', priority: 0.2, changeFrequency: 'yearly' },
   ]
+  return pages.flatMap((p) =>
+    locales.map((lang) => ({
+      url: site.url + localePath(lang, p.path),
+      lastModified: now,
+      changeFrequency: p.changeFrequency,
+      priority: lang === 'es' ? p.priority : Math.round(p.priority * 8) / 10,
+      alternates: { languages: alternates(p.path, site.url) },
+    }))
+  )
 }

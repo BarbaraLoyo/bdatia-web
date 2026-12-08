@@ -1,77 +1,43 @@
-"use client";
+'use client'
 
-import { useMemo } from "react";
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { localeNames, localePath, locales, stripLocale, type Locale } from '@/lib/i18n'
 
-type TL = "es" | "en" | "pt" | "zh-CN";
-type Lang = { label: string; tl: TL };
+/** Selector ES · EN · PT. Lleva a la misma página en el otro idioma y recuerda la elección. */
+export function LanguageSwitcher({ lang, label, className = '' }: { lang: Locale; label: string; className?: string }) {
+  const pathname = usePathname() || '/'
+  const base = stripLocale(pathname)
 
-const LANGS: Lang[] = [
-  { label: "Español", tl: "es" },
-  { label: "English", tl: "en" },
-  { label: "Português", tl: "pt" },
-  { label: "中文", tl: "zh-CN" },
-];
-
-// Elegimos un solo “dominio fuente” para traducir (tu dominio final)
-const PRIMARY_HOST = "www.bdatia.com.ar";
-
-function getCurrentLang(): TL {
-  if (typeof window === "undefined") return "es";
-
-  // Si estamos en translate.goog, intentamos leer el idioma destino desde querystring
-  const isTranslate = window.location.host.endsWith("translate.goog");
-  if (isTranslate) {
-    const params = new URLSearchParams(window.location.search);
-    const tl = params.get("_x_tr_tl") as TL | null;
-    if (tl && ["es", "en", "pt", "zh-CN"].includes(tl)) return tl;
+  const remember = (l: Locale) => {
+    try {
+      document.cookie = `NEXT_LOCALE=${l}; path=/; max-age=31536000; samesite=lax`
+    } catch {
+      /* sin cookies: el cambio de idioma funciona igual */
+    }
   }
-
-  return "es";
-}
-
-// Genera URL traducida SIN widget (translate.goog)
-function buildTranslateUrl(tl: TL) {
-  if (typeof window === "undefined") return "#";
-
-  const { protocol, pathname, search, hash } = window.location;
-
-  // Español: volvemos al dominio real
-  if (tl === "es") {
-    return `${protocol}//${PRIMARY_HOST}${pathname}${search}${hash}`;
-  }
-
-  // Proxy translate.goog
-  const translatedHost = PRIMARY_HOST.replace(/\./g, "-") + ".translate.goog";
-
-  // Importante: siempre agregamos params con ? o &
-  const joiner = search && search.length > 0 ? "&" : "?";
-  const params =
-    `${joiner}_x_tr_sl=es&_x_tr_tl=${encodeURIComponent(tl)}&_x_tr_hl=${encodeURIComponent(tl)}&_x_tr_pto=wapp`;
-
-  return `${protocol}//${translatedHost}${pathname}${search}${params}${hash}`;
-}
-
-export default function LanguageSwitcher() {
-  const current = useMemo(() => getCurrentLang(), []);
 
   return (
-    <div className="relative">
-      <select
-        defaultValue={current}
-        onChange={(e) => {
-          const tl = e.target.value as TL;
-          window.location.href = buildTranslateUrl(tl);
-        }}
-        className="h-9 rounded-md border border-white/15 bg-white/5 px-3 text-sm text-white/90 outline-none hover:bg-white/10 focus:ring-2 focus:ring-white/20"
-        aria-label="Seleccionar idioma"
-      >
-        {LANGS.map((l) => (
-          <option key={l.tl} value={l.tl} className="text-black">
-            {l.label}
-          </option>
-        ))}
-      </select>
+    <div role="group" aria-label={label} className={`inline-flex rounded-lg border border-white/15 bg-white/5 p-0.5 ${className}`}>
+      {locales.map((l) => {
+        const active = l === lang
+        return (
+          <Link
+            key={l}
+            href={localePath(l, base)}
+            hrefLang={localeNames[l].hreflang}
+            lang={localeNames[l].htmlLang}
+            onClick={() => remember(l)}
+            aria-current={active ? 'true' : undefined}
+            title={localeNames[l].long}
+            className={`rounded-md px-2.5 py-1 text-xs font-semibold tracking-wide transition-colors ${
+              active ? 'bg-accent text-night' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+            }`}
+          >
+            {localeNames[l].short}
+          </Link>
+        )
+      })}
     </div>
-  );
+  )
 }
-

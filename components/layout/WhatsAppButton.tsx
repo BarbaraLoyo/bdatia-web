@@ -1,15 +1,17 @@
 import { whatsappUrl } from '@/lib/site'
+import type { Locale } from '@/lib/i18n'
+import { t } from '@/lib/content/ui'
 
 /** Botón flotante de WhatsApp. Se oculta solo si no hay número en lib/site.ts. */
-export function WhatsAppButton() {
-  const href = whatsappUrl()
+export function WhatsAppButton({ lang }: { lang: Locale }) {
+  const href = whatsappUrl(lang)
   if (!href) return null
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Escribinos por WhatsApp"
+      aria-label={t(lang).whatsappAria}
       className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#1FA855] text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#1FA855]/40"
     >
       <WhatsAppIcon className="h-7 w-7" />

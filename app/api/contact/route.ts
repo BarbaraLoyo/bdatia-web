@@ -16,6 +16,7 @@ export async function POST(req: Request) {
     const phone = clean(body.phone, 40)
     const size = clean(body.size, 60)
     const message = clean(body.message, 5000)
+    const lang = ['es', 'en', 'pt'].includes(body.lang) ? body.lang : 'es'
 
     if (!name || !isValidEmail(email) || message.length < 10) {
       return NextResponse.json({ ok: false, error: 'Revisá nombre, email y mensaje.' }, { status: 400 })
@@ -30,6 +31,7 @@ export async function POST(req: Request) {
         `Email: ${email}`,
         `WhatsApp / teléfono: ${phone || '-'}`,
         `Acepta newsletter: ${body.newsletter === true ? 'Sí' : 'No'}`,
+        `Idioma del sitio: ${lang.toUpperCase()}`,
         '',
         'Mensaje:',
         message,

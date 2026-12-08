@@ -10,36 +10,38 @@ import { About } from '@/components/sections/About'
 import { Courses } from '@/components/sections/Courses'
 import { Faq } from '@/components/sections/Faq'
 import { Contact } from '@/components/sections/Contact'
-import { faqs } from '@/lib/faqs'
+import { getFaqs } from '@/lib/faqs'
+import { isLocale, type Locale } from '@/lib/i18n'
 
-const faqJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-}
+export default function Home({ params }: { params: { lang: string } }) {
+  const lang: Locale = isLocale(params.lang) ? params.lang : 'es'
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: getFaqs(lang).map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  }
 
-export default function Home() {
   return (
     <div className="min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <Header />
+      <Header lang={lang} />
       <main>
-        <Hero />
-        <Problems />
-        <Services />
-        <Segments />
-        <Method />
-        <Cases />
-        <About />
-        <Courses />
-        <Faq />
-        <Contact />
+        <Hero lang={lang} />
+        <Problems lang={lang} />
+        <Services lang={lang} />
+        <Segments lang={lang} />
+        <Method lang={lang} />
+        <Cases lang={lang} />
+        <About lang={lang} />
+        <Courses lang={lang} />
+        <Faq lang={lang} />
+        <Contact lang={lang} />
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </div>
   )
 }
