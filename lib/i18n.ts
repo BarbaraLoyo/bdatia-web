@@ -29,10 +29,12 @@ export function localePath(lang: Locale, path: string = '/') {
   return hash !== undefined ? `${prefixed}#${hash}` : prefixed
 }
 
-/** Quita el prefijo de idioma de una ruta: '/en/pymes' → '/pymes'. */
+/** Quita el prefijo de idioma de una ruta: '/en/pymes' → '/pymes', '/es/pymes' → '/pymes'. */
 export function stripLocale(pathname: string) {
+  // Quita cualquier prefijo de idioma, también /es: al generar la página en el servidor
+  // la ruta llega reescrita internamente como /es/... (ver middleware.ts).
   const parts = pathname.split('/')
-  if (isLocale(parts[1]) && parts[1] !== defaultLocale) {
+  if (isLocale(parts[1])) {
     const rest = '/' + parts.slice(2).join('/')
     return rest === '/' ? '/' : rest.replace(/\/$/, '')
   }

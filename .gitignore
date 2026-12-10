@@ -14,3 +14,5 @@ Thumbs.db
 
 !.env.example
 _to_delete/
+
+*.tsbuildinfo
